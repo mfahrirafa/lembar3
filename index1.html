@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perhitungan Harga Jeruk</title>
+</head>
+<body>
+    <h1> Perhitungan Harga Jeruk dengan Diskon</h1>
+    
+    
+    <hr>
+    
+    <h2>Input Data</h2>
+    <label>Jumlah Uang (Rupiah):</label>
+    <input type="number" id="uangInput" placeholder="Contoh: 50000">
+    <br><br>
+    
+    <button onclick="hitungHargaJeruk()">Hitung</button>
+    
+    <hr>
+    
+    <div id="hasilOutput"></div>
+    
+    <script>
+        function hitungHargaJeruk() {
+            // Ambil input dari user
+            var uang = parseFloat(document.getElementById('uangInput').value);
+            
+            // Validasi input
+            if (isNaN(uang) || uang <= 0) {
+                alert('Mohon masukkan jumlah uang yang valid!');
+                return;
+            }
+            
+            // Data yang diketahui
+            var hargaPer100gram = 500; // Rp 500 per 100 gram
+            var diskonPersen = 5; // Diskon 5%
+            
+            // Hitung harga per kg (1 kg = 10 x 100 gram)
+            var hargaPerKg = hargaPer100gram * 10; // Rp 5000 per kg
+            
+            // Hitung berapa kg jeruk yang bisa dibeli
+            var beratKg = uang / hargaPerKg;
+            
+            // Hitung total harga sebelum diskon
+            var totalSebelumDiskon = beratKg * hargaPerKg;
+            
+            // Hitung diskon
+            var diskon = totalSebelumDiskon * (diskonPersen / 100);
+            
+            // Hitung total harga setelah diskon
+            var totalSetelahDiskon = totalSebelumDiskon - diskon;
+            
+            // Tampilkan hasil
+            var output = '<h2>Hasil Perhitungan:</h2>';
+            output += '<p><strong>Berat Jeruk yang Dibeli:</strong> ' + beratKg.toFixed(2) + ' kg</p>';
+            output += '<p><strong>Total Harga Sebelum Diskon:</strong> Rp ' + totalSebelumDiskon.toLocaleString('id-ID') + '</p>';
+            output += '<p><strong>Diskon (' + diskonPersen + '%):</strong> Rp ' + diskon.toLocaleString('id-ID') + '</p>';
+            output += '<p><strong>Total Harga Setelah Diskon:</strong> Rp ' + totalSetelahDiskon.toLocaleString('id-ID') + '</p>';
+            
+            document.getElementById('hasilOutput').innerHTML = output;
+        }
+    </script>
+</body>
+</html>
